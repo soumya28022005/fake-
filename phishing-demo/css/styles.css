@@ -1,0 +1,230 @@
+/* ============================================================
+   HackSafe Portal — Phishing Detection Demo
+   Design tokens & shared styles
+   Educational Cybersecurity Simulation Only.
+   ============================================================ */
+
+:root {
+  /* Color tokens */
+  --bg-void:      #070B14;   /* deepest background */
+  --bg-base:      #0B1220;   /* page background */
+  --bg-panel:     #101A2C;   /* card background (opaque fallback) */
+  --bg-glass:     rgba(16, 26, 44, 0.55);
+  --border-glass: rgba(148, 178, 224, 0.14);
+  --accent-cyan:  #22D3EE;
+  --accent-blue:  #3B82F6;
+  --accent-violet:#818CF8;
+  --text-primary: #E7EEFA;
+  --text-muted:   #8AA0C4;
+  --text-faint:   #566581;
+  --danger:       #FB7185;
+  --danger-strong:#F43F5E;
+  --success:      #34D399;
+  --warn:         #FBBF24;
+
+  --radius-lg: 1.25rem;
+  --radius-md: 0.9rem;
+  --shadow-soft: 0 20px 60px -20px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 0 1px rgba(34,211,238,0.15), 0 0 40px -8px rgba(34,211,238,0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: radial-gradient(1200px 600px at 50% -10%, #10203a 0%, var(--bg-base) 55%, var(--bg-void) 100%);
+  color: var(--text-primary);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* Faint animated grid backdrop, evokes a "network trace" without being flashy */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(138, 160, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 160, 196, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center top;
+}
+
+/* Glass card */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.glow-ring:focus-within {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Simulation banner */
+.sim-banner {
+  background: linear-gradient(90deg, rgba(34,211,238,0.14), rgba(59,130,246,0.14));
+  border-bottom: 1px solid rgba(34,211,238,0.25);
+  color: #CFF7FF;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+/* Footer disclaimer */
+.sim-footer {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #06121F;
+  font-weight: 600;
+  border-radius: 0.85rem;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  box-shadow: 0 10px 30px -10px rgba(34,211,238,0.45);
+}
+.btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0px) scale(0.99); }
+.btn-primary:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  border-radius: 0.85rem;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.04); border-color: rgba(148,178,224,0.3); }
+.btn-ghost:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+/* Inputs */
+.input-field {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  border-radius: 0.75rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.input-field::placeholder { color: var(--text-faint); }
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.15);
+}
+
+/* OTP boxes */
+.otp-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  border-radius: 0.85rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.otp-box:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.18);
+  transform: translateY(-1px);
+}
+.otp-box.filled { border-color: rgba(52,211,153,0.55); }
+
+/* Motion utilities */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeSlideUp 220ms ease both; }
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.pulse-glow { animation: pulseGlow 2.2s ease-in-out infinite; }
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spinSlow 1.8s linear infinite; }
+
+@keyframes barFill {
+  from { width: 0%; }
+}
+.bar-animated { animation: barFill 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.scanline { animation: scanline 2.4s linear infinite; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .pulse-glow, .spin-slow, .bar-animated, .scanline {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Badge */
+.badge {
+  border: 1px solid var(--border-glass);
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Progress bar track */
+.progress-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  border-radius: 999px;
+  transition: width 120ms linear;
+}
+
+/* Feature bar track (detection result) */
+.feature-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  height: 0.55rem;
+  overflow: hidden;
+}
+.feature-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FB7185, #FBBF24);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--accent-cyan);
+  color: #06121F;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}

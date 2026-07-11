@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShieldBank — Secure Online Banking (Educational Simulation)</title>
+<meta name="robots" content="noindex, nofollow" />
+
+<!--
+  Belt-and-suspenders technical guarantee: even if a script were
+  accidentally introduced, the browser itself will refuse to make
+  any network connection or submit any form to any origin.
+-->
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grid">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ===================== SIMULATION BANNER ===================== -->
+<div class="sim-banner text-center py-2 px-4" role="status">
+  ⚠️ Educational Simulation — No credentials are stored. No data leaves your browser.
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-display font-bold text-[#06121F]">S</div>
+    <span class="font-display font-semibold text-lg tracking-tight">ShieldBank</span>
+  </div>
+  <nav class="hidden md:flex items-center gap-8 text-sm text-[color:var(--text-muted)]">
+    <a href="#features" class="hover:text-white transition-colors">Features</a>
+    <a href="#trust" class="hover:text-white transition-colors">Security</a>
+    <a href="education.html" class="hover:text-white transition-colors">Learn about phishing</a>
+  </nav>
+  <a href="login.html" class="btn-primary px-5 py-2.5 rounded-xl text-sm">Log In</a>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="animate-in">
+      <span class="badge inline-flex items-center gap-2 px-3 py-1 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 pulse-glow"></span>
+        Fictional demo bank for security training
+      </span>
+      <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+        Secure Online Banking,<br class="hidden md:block" />
+        <span class="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">built for peace of mind.</span>
+      </h1>
+      <p class="mt-6 text-[color:var(--text-muted)] text-lg max-w-md">
+        ShieldBank keeps your accounts, transfers, and cards protected with
+        layered verification — so you can bank from anywhere, confidently.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="login.html" class="btn-primary px-6 py-3 rounded-xl font-display">Log In to Your Account</a>
+        <a href="education.html" class="btn-ghost px-6 py-3 rounded-xl">How phishing detection works</a>
+      </div>
+    </div>
+
+    <div class="animate-in delay-2">
+      <div class="glass p-6 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-display text-sm text-[color:var(--text-muted)]">Account Overview</span>
+          <span class="badge px-2.5 py-1">Demo Data</span>
+        </div>
+        <p class="text-xs text-[color:var(--text-faint)] mb-1">Total Balance</p>
+        <p class="font-display text-3xl font-semibold mb-6">$18,204.55</p>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-sm border-t border-[color:var(--border-glass)] pt-3">
+            <span class="text-[color:var(--text-muted)]">Everyday Checking</span>
+            <span class="font-mono">$4,120.10</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-[color:var(--text-muted)]">High-Yield Savings</span>
+            <span class="font-mono">$14,084.45</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section id="features" class="max-w-6xl mx-auto px-6 py-16 border-t border-[color:var(--border-glass)]">
+    <h2 class="font-display text-2xl font-semibold mb-10">Why people choose ShieldBank</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="glass p-6">
+        <div class="w-10 h-10 rounded-lg bg-cyan-400/10 flex items-center justify-center text-cyan-300 mb-4">🔐</div>
+        <h3 class="font-semibold mb-2">Two-step verification</h3>
+        <p class="text-sm text-[color:var(--text-muted)]">A one-time code adds a second layer beyond your password on every login.</p>
+      </div>
+      <div class="glass p-6">
+        <div class="w-10 h-10 rounded-lg bg-blue-400/10 flex items-center justify-center text-blue-300 mb-4">📡</div>
+        <h3 class="font-semibold mb-2">Real-time fraud monitoring</h3>
+        <p class="text-sm text-[color:var(--text-muted)]">Unusual activity is flagged the moment it happens, not after the fact.</p>
+      </div>
+      <div class="glass p-6">
+        <div class="w-10 h-10 rounded-lg bg-violet-400/10 flex items-center justify-center text-violet-300 mb-4">🛡️</div>
+        <h3 class="font-semibold mb-2">Zero liability promise</h3>
+        <p class="text-sm text-[color:var(--text-muted)]">You're never responsible for transactions you didn't authorize.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="max-w-6xl mx-auto px-6 py-16 border-t border-[color:var(--border-glass)]">
+    <h2 class="font-display text-2xl font-semibold mb-10">What our (fictional) customers say</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <blockquote class="glass p-6 text-sm text-[color:var(--text-muted)]">
+        “Switching to ShieldBank made checking my balance on the go feel effortless.”
+        <footer class="mt-4 text-[color:var(--text-faint)]">— Demo Persona, Small Business Owner</footer>
+      </blockquote>
+      <blockquote class="glass p-6 text-sm text-[color:var(--text-muted)]">
+        “The verification step is quick, but I always feel like my account is protected.”
+        <footer class="mt-4 text-[color:var(--text-faint)]">— Demo Persona, Freelancer</footer>
+      </blockquote>
+      <blockquote class="glass p-6 text-sm text-[color:var(--text-muted)]">
+        “Clean app, clear alerts, no surprises on my statement.”
+        <footer class="mt-4 text-[color:var(--text-faint)]">— Demo Persona, Student</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST / SECURITY BADGES ===================== -->
+  <section id="trust" class="max-w-6xl mx-auto px-6 py-16 border-t border-[color:var(--border-glass)]">
+    <div class="glass p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-xl font-semibold mb-2">Security you can verify</h2>
+        <p class="text-sm text-[color:var(--text-muted)] max-w-md">
+          This page is part of a controlled phishing-awareness demo. Every badge
+          below is fictional and exists to illustrate what attackers often imitate.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <span class="badge px-3 py-1.5">256-bit Encryption (fictional)</span>
+        <span class="badge px-3 py-1.5">SOC-Style Audited (fictional)</span>
+        <span class="badge px-3 py-1.5">FDIC-style Insured (fictional)</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="sim-footer max-w-6xl mx-auto px-6 py-8 mt-8 text-center">
+  <p>Educational Cybersecurity Simulation Only. Created for Security Awareness and ML Testing.</p>
+  <p class="mt-1">ShieldBank is a fictional brand. No real financial institution is represented.</p>
+</footer>
+
+<script src="js/state.js"></script>
+</body>
+</html>

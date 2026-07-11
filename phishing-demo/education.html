@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Understanding Phishing — Educational Guide</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="sim-banner text-center py-2 px-4" role="status">
+  ⚠️ Educational Simulation — No credentials are stored. No data leaves your browser.
+</div>
+
+<header class="max-w-4xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+  <a href="index.html" class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-display font-bold text-[#06121F]">S</div>
+    <span class="font-display font-semibold text-lg tracking-tight">ShieldBank</span>
+  </a>
+  <a href="result.html" class="btn-ghost px-4 py-2 rounded-xl text-sm">Back to demo result</a>
+</header>
+
+<main id="main" class="flex-1 max-w-4xl w-full mx-auto px-6 pb-16">
+
+  <section class="mb-10 animate-in">
+    <span class="badge inline-flex items-center gap-2 px-3 py-1 mb-4">Security Awareness Guide</span>
+    <h1 class="font-display text-3xl md:text-4xl font-bold mb-3">Understanding Phishing</h1>
+    <p class="text-[color:var(--text-muted)] max-w-2xl">
+      The login flow you just walked through was a controlled simulation. Here's
+      what phishing actually is, how attackers pull it off, and how machine
+      learning models like the one in this demo help catch it.
+    </p>
+  </section>
+
+  <!-- WHAT IS PHISHING -->
+  <section class="glass p-8 mb-6 animate-in delay-1">
+    <h2 class="font-display text-xl font-semibold mb-3">What is phishing?</h2>
+    <p class="text-sm text-[color:var(--text-muted)] leading-relaxed">
+      Phishing is a social-engineering attack where someone impersonates a
+      trusted organization, usually through a fake website, email, or message,
+      to trick a person into handing over sensitive information such as
+      passwords, one-time codes, or card details. It works because it targets
+      human trust and urgency rather than a technical vulnerability.
+    </p>
+  </section>
+
+  <!-- ATTACK VECTORS -->
+  <section class="glass p-8 mb-6 animate-in delay-2">
+    <h2 class="font-display text-xl font-semibold mb-5">Common attack vectors</h2>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">Email phishing</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Mass or targeted emails that spoof a known sender and link to a fake login page like the one in this demo.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">Smishing (SMS phishing)</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Text messages claiming a delivery issue, security alert, or prize, pushing the reader to click quickly.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">Spear phishing</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Highly targeted messages that reference real names, roles, or events to feel personally credible.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">Typosquatting</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Domains that closely mimic a real brand's name (extra letters, swapped characters, different suffix).</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">OTP / MFA fatigue</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Tricking a user into relaying a real one-time code to an attacker in real time, as simulated in this demo's OTP step.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-5">
+        <h3 class="font-semibold text-sm mb-1.5">Vishing (voice phishing)</h3>
+        <p class="text-xs text-[color:var(--text-muted)]">Phone calls impersonating a bank or IT department to extract information verbally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW ML DETECTION WORKS -->
+  <section class="glass p-8 mb-6 animate-in delay-3">
+    <h2 class="font-display text-xl font-semibold mb-3">How ML/AI phishing detection works</h2>
+    <p class="text-sm text-[color:var(--text-muted)] leading-relaxed mb-5">
+      The detection result page in this demo shows the kind of output a
+      classifier like XGBoost, or a neural model, might produce. Conceptually,
+      the pipeline usually looks like this:
+    </p>
+    <ol class="space-y-4 text-sm">
+      <li class="flex gap-3">
+        <span class="font-mono text-cyan-300">1</span>
+        <span class="text-[color:var(--text-muted)]"><span class="text-[color:var(--text-primary)] font-medium">Feature extraction</span> — the URL and page are converted into numeric signals: length, domain age, subdomain count, character entropy, presence of HTTPS, and more.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="font-mono text-cyan-300">2</span>
+        <span class="text-[color:var(--text-muted)]"><span class="text-[color:var(--text-primary)] font-medium">Model scoring</span> — a trained classifier weighs each feature based on patterns it learned from thousands of labeled phishing and legitimate examples.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="font-mono text-cyan-300">3</span>
+        <span class="text-[color:var(--text-muted)]"><span class="text-[color:var(--text-primary)] font-medium">Risk scoring</span> — the model outputs a probability, e.g. 97% likely phishing, rather than a hard yes/no, so downstream systems can set their own thresholds.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="font-mono text-cyan-300">4</span>
+        <span class="text-[color:var(--text-muted)]"><span class="text-[color:var(--text-primary)] font-medium">Explainability</span> — feature-importance values (like the bars you saw) show which signals drove the decision, which matters for analyst trust and false-positive review.</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SAFETY TIPS -->
+  <section class="glass p-8 animate-in">
+    <h2 class="font-display text-xl font-semibold mb-5">Staying safe: practical tips</h2>
+    <ul class="grid sm:grid-cols-2 gap-4 text-sm">
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Check the actual domain in the address bar, not just the display name of a link.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Never enter a one-time code into a page you reached by clicking a link in an unsolicited message.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Go directly to a site by typing its address or using a saved bookmark instead of clicking email links.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Be suspicious of urgency — "act now or your account will be locked" is a classic pressure tactic.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Use a password manager — it won't autofill credentials on a look-alike domain.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Enable multi-factor authentication everywhere it's offered, and never read a code aloud to a caller.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">Report suspicious messages to your organization's security team or your email provider.</span></li>
+      <li class="flex gap-2"><span class="text-emerald-300">✓</span><span class="text-[color:var(--text-muted)]">When in doubt, contact the organization directly using a number or address you already know is real.</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="sim-footer max-w-4xl mx-auto w-full px-6 py-8 text-center">
+  <p>Educational Cybersecurity Simulation Only. Created for Security Awareness and ML Testing.</p>
+</footer>
+
+<script src="js/state.js"></script>
+</body>
+</html>

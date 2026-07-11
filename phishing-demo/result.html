@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Detection Result — HackSafe Portal (Educational Simulation)</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="sim-banner text-center py-2 px-4" role="status">
+  ⚠️ Educational Simulation — No credentials are stored. No data leaves your browser.
+</div>
+
+<header class="max-w-5xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-amber-400 flex items-center justify-center font-display font-bold text-[#1A0B0B]">H</div>
+    <span class="font-display font-semibold text-lg tracking-tight">HackSafe Portal — Detection Console</span>
+  </div>
+  <a href="education.html" class="btn-ghost px-4 py-2 rounded-xl text-sm">Learn how this works</a>
+</header>
+
+<main id="main" class="flex-1 max-w-5xl w-full mx-auto px-6 pb-16">
+
+  <!-- ===================== VERDICT HERO ===================== -->
+  <section class="glass p-8 md:p-10 mb-8 animate-in relative overflow-hidden" aria-live="polite">
+    <div class="absolute inset-0 pointer-events-none opacity-20"
+         style="background: linear-gradient(180deg, rgba(251,113,133,0.25), transparent 60%);"></div>
+    <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-3xl">
+          ⚠️
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-rose-300 font-mono mb-1">Model Verdict</p>
+          <h1 class="font-display text-2xl md:text-3xl font-bold text-rose-300">Phishing Attempt Detected</h1>
+          <p class="text-sm text-[color:var(--text-muted)] mt-1">
+            This session matched patterns consistent with a credential-harvesting page.
+          </p>
+        </div>
+      </div>
+      <div class="badge px-3 py-1.5 font-mono text-rose-200 border-rose-400/30">PREDICTION: PHISHING</div>
+    </div>
+
+    <!-- Key metrics -->
+    <div class="relative grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-4">
+        <p class="text-xs text-[color:var(--text-faint)] mb-1">Risk Score</p>
+        <p class="font-display text-2xl font-semibold text-rose-300">97%</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-4">
+        <p class="text-xs text-[color:var(--text-faint)] mb-1">Prediction</p>
+        <p class="font-display text-2xl font-semibold text-rose-300">PHISHING</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-4">
+        <p class="text-xs text-[color:var(--text-faint)] mb-1">Confidence</p>
+        <p class="font-display text-2xl font-semibold">99.4%</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-[color:var(--border-glass)] p-4">
+        <p class="text-xs text-[color:var(--text-faint)] mb-1">Model</p>
+        <p class="font-display text-2xl font-semibold">XGBoost</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE IMPORTANCE ===================== -->
+  <section class="glass p-8 mb-8 animate-in delay-1">
+    <div class="flex items-center justify-between mb-1">
+      <h2 class="font-display text-lg font-semibold">Feature Importance</h2>
+      <span class="badge px-2.5 py-1 font-mono">demo weights, fixed</span>
+    </div>
+    <p class="text-sm text-[color:var(--text-muted)] mb-6">
+      Relative contribution of each signal to this prediction, highest impact first.
+    </p>
+
+    <div id="featureList" class="space-y-5"></div>
+  </section>
+
+  <!-- ===================== NEXT STEPS ===================== -->
+  <section class="glass p-8 animate-in delay-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-[color:var(--text-muted)] max-w-md">
+      In a real pipeline, this verdict would block the session and alert the user
+      before any credentials could be submitted.
+    </p>
+    <div class="flex gap-3">
+      <a href="education.html" class="btn-primary px-5 py-2.5 rounded-xl text-sm">See how detection works</a>
+      <a href="index.html" class="btn-ghost px-5 py-2.5 rounded-xl text-sm">Restart demo</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sim-footer max-w-5xl mx-auto w-full px-6 py-8 text-center">
+  <p>Educational Cybersecurity Simulation Only. Created for Security Awareness and ML Testing.</p>
+</footer>
+
+<script src="js/state.js"></script>
+<script src="js/detection.js"></script>
+</body>
+</html>

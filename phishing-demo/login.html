@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log In — ShieldBank (Educational Simulation)</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="sim-banner text-center py-2 px-4" role="status">
+  ⚠️ Educational Simulation — No credentials are stored. No data leaves your browser.
+</div>
+
+<header class="max-w-6xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+  <a href="index.html" class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-display font-bold text-[#06121F]">S</div>
+    <span class="font-display font-semibold text-lg tracking-tight">ShieldBank</span>
+  </a>
+  <span class="badge px-3 py-1.5 hidden sm:inline">Demo Login — accepts any input</span>
+</header>
+
+<main id="main" class="flex-1 flex items-center justify-center px-6 py-10">
+  <div class="w-full max-w-sm animate-in">
+    <div class="glass p-8 glow-ring">
+
+      <div class="flex flex-col items-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-display font-bold text-xl text-[#06121F] mb-3">S</div>
+        <h1 class="font-display text-xl font-semibold">Log in to ShieldBank</h1>
+        <p class="text-sm text-[color:var(--text-muted)] mt-1">Enter any demo email and password</p>
+      </div>
+
+      <!-- No <form action>. onsubmit is intercepted and only updates
+           local JS state — nothing is sent anywhere. -->
+      <form id="loginForm" novalidate class="space-y-4">
+        <div>
+          <label for="email" class="block text-sm mb-1.5 text-[color:var(--text-muted)]">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="off"
+                 class="input-field w-full px-4 py-2.5 text-sm"
+                 placeholder="you@example.com" />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm mb-1.5 text-[color:var(--text-muted)]">Password</label>
+          <input id="password" name="password" type="password" autocomplete="off"
+                 class="input-field w-full px-4 py-2.5 text-sm"
+                 placeholder="••••••••" />
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 text-[color:var(--text-muted)]">
+            <input type="checkbox" class="rounded border-[color:var(--border-glass)] bg-transparent" />
+            Remember me
+          </label>
+          <a href="#" id="forgotLink" class="text-cyan-300 hover:text-cyan-200 transition-colors">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-3 rounded-xl font-display mt-2">
+          Log In
+        </button>
+      </form>
+
+      <p id="forgotNote" class="hidden mt-4 text-xs text-center text-[color:var(--text-faint)]">
+        This is a simulation — password recovery is not implemented.
+      </p>
+
+      <div class="mt-6 pt-5 border-t border-[color:var(--border-glass)] flex items-center justify-center gap-2 text-xs text-[color:var(--text-faint)]">
+        <span>🔒</span> Protected by simulated two-step verification
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-[color:var(--text-faint)] mt-6">
+      This demo never validates or stores what you type. Any values submitted
+      only update an in-memory variable that is discarded on the next step.
+    </p>
+  </div>
+</main>
+
+<footer class="sim-footer max-w-6xl mx-auto w-full px-6 py-8 text-center">
+  <p>Educational Cybersecurity Simulation Only. Created for Security Awareness and ML Testing.</p>
+</footer>
+
+<script src="js/state.js"></script>
+<script>
+  (function () {
+    "use strict";
+
+    const form = document.getElementById("loginForm");
+    const forgotLink = document.getElementById("forgotLink");
+    const forgotNote = document.getElementById("forgotNote");
+
+    // Non-functional "Forgot password" — just reveals a note, no navigation, no network.
+    forgotLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      forgotNote.classList.remove("hidden");
+    });
+
+    // Intercept submit entirely. No fetch/XHR. No real validation —
+    // this is a UX prop, so any input (even empty) proceeds.
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Touch in-memory state only (never persisted, never sent anywhere).
+      window.DemoState.set("loginTouched", true);
+
+      // Immediately clear the actual field values from the DOM/memory
+      // before navigating, so nothing lingers even transiently.
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+
+      window.location.href = "otp.html";
+    });
+  })();
+</script>
+</body>
+</html>

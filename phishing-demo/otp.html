@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verify It's You — ShieldBank (Educational Simulation)</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="sim-banner text-center py-2 px-4" role="status">
+  ⚠️ Educational Simulation — No credentials are stored. No data leaves your browser.
+</div>
+
+<header class="max-w-6xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+  <a href="index.html" class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center font-display font-bold text-[#06121F]">S</div>
+    <span class="font-display font-semibold text-lg tracking-tight">ShieldBank</span>
+  </a>
+  <span class="badge px-3 py-1.5 hidden sm:inline">Demo OTP — accepts any 6 digits</span>
+</header>
+
+<main id="main" class="flex-1 flex items-center justify-center px-6 py-10">
+  <div class="w-full max-w-sm animate-in">
+    <div class="glass p-8">
+
+      <div class="flex flex-col items-center mb-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-400/10 flex items-center justify-center text-2xl mb-3">📩</div>
+        <h1 class="font-display text-xl font-semibold">Verify it's you</h1>
+        <p class="text-sm text-[color:var(--text-muted)] mt-1">
+          Enter the 6-digit code sent to your email
+        </p>
+      </div>
+
+      <div id="otpBoxes" class="flex justify-between gap-2 mb-2" role="group" aria-label="6-digit verification code">
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+        <input class="otp-box w-11 h-12 text-lg" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+      </div>
+      <p id="otpError" class="text-xs text-[color:var(--danger)] h-4 mb-2" aria-live="polite"></p>
+
+      <div class="flex items-center justify-between text-sm mb-6">
+        <p class="text-[color:var(--text-muted)]">
+          Code expires in
+          <span id="timer" class="font-mono text-[color:var(--text-primary)]" aria-live="polite">02:00</span>
+        </p>
+        <button id="resendBtn" type="button" class="text-cyan-300 hover:text-cyan-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          Resend code
+        </button>
+      </div>
+
+      <button id="verifyBtn" type="button" class="btn-primary w-full py-3 rounded-xl font-display">
+        Verify
+      </button>
+
+      <p class="mt-5 text-xs text-center text-[color:var(--text-faint)]">
+        This is a simulation: any 6 digits will be accepted so you can see
+        the next stage of the detection demo.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="sim-footer max-w-6xl mx-auto w-full px-6 py-8 text-center">
+  <p>Educational Cybersecurity Simulation Only. Created for Security Awareness and ML Testing.</p>
+</footer>
+
+<script src="js/state.js"></script>
+<script src="js/otp.js"></script>
+</body>
+</html>
